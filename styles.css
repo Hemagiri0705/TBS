@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');
+
+:root{
+  --ink:        #0F2635;   /* page background, deepest */
+  --ink-2:      #16323F;   /* card / panel surface */
+  --ink-3:      #1E3F4E;   /* raised surface, table head */
+  --line:       #2C5162;   /* hairlines & dashed rules */
+  --paper:      #F3EFE3;   /* light text on dark */
+  --paper-dim:  #A9BEC4;   /* muted / secondary text */
+  --gold:       #E3A94B;   /* primary accent — cabin-light gold */
+  --gold-soft:  #6b5730;   /* gold used as a border tint on dark */
+  --coral:      #E2795A;   /* secondary accent — sparingly, prices/alerts */
+  --teal:       #62B6A4;   /* tertiary accent — confirmations / success */
+
+  --display: 'Fraunces', Georgia, serif;
+  --body:    'Inter', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  --radius: 4px;
+  --gap: 1.5rem;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  background:
+    radial-gradient(ellipse at top left, rgba(227,169,75,0.06), transparent 45%),
+    var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page{
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+/* ---------------- Header / ticket strip nav ---------------- */
+
+.ticket-strip{
+  position: relative;
+  background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 3rem;
+}
+
+.ticket-strip::after{
+  content: "";
+  display: block;
+  height: 10px;
+  background-image: radial-gradient(circle, var(--ink) 3.5px, transparent 3.6px);
+  background-size: 22px 10px;
+  background-position: center top;
+  background-repeat: repeat-x;
+  transform: translateY(1px);
+}
+
+.ticket-strip .inner{
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 1.25rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand{
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  margin: 0;
+}
+.brand::before{
+  content: "✈ ";
+  color: var(--gold);
+}
+.brand .tag{
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.35rem;
+}
+
+nav.routes{
+  display: flex;
+  gap: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+nav.routes a{
+  color: var(--paper-dim);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+nav.routes a:hover,
+nav.routes a:focus-visible{
+  color: var(--gold);
+  border-color: var(--gold-soft);
+  background: rgba(227,169,75,0.06);
+  outline: none;
+}
+nav.routes span.sep{ color: var(--line); align-self: center; }
+
+/* ---------------- Headings & copy ---------------- */
+
+h2.section-title{
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.7rem;
+  color: var(--paper);
+  margin: 0 0 0.3rem;
+}
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.6rem;
+}
+
+.section-intro{
+  color: var(--paper-dim);
+  max-width: 60ch;
+  margin: 0 0 1.75rem;
+}
+
+h3.destination-name{
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--gold);
+  margin: 2.5rem 0 0.15rem;
+}
+h3.destination-name .sub{
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  margin-top: 0.3rem;
+}
+
+/* flight-path divider: the recurring signature motif */
+.flight-path{
+  position: relative;
+  height: 1px;
+  margin: 2.75rem 0;
+  background: repeating-linear-gradient(
+    90deg, var(--line) 0 10px, transparent 10px 18px
+  );
+}
+.flight-path::before{
+  content: "✈";
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  background: var(--ink);
+  padding-right: 10px;
+  font-size: 0.85rem;
+}
+
+/* ---------------- Destination cards (boarding-pass grid) ---------------- */
+
+.dest-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--gap);
+}
+
+.boarding-pass{
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.boarding-pass:hover{
+  transform: translateY(-3px);
+  border-color: var(--gold-soft);
+}
+
+.boarding-pass .photo{
+  height: 150px;
+  overflow: hidden;
+  background: var(--ink-3);
+}
+.boarding-pass .photo img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.92) brightness(0.92);
+}
+
+.boarding-pass .stub-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.9rem 1.1rem 0.6rem;
+}
+.boarding-pass .stub-head .name{
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--paper);
+}
+.boarding-pass .stub-head .code{
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+/* perforated tear line between the "info" and "action" halves of the pass */
+.tear{
+  position: relative;
+  border-top: 1px dashed var(--line);
+  margin: 0 1.1rem;
+}
+.tear::before, .tear::after{
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 14px; height: 14px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.tear::before{ left: -1.1rem - 7px; left: -25px; }
+.tear::after{ right: -25px; }
+
+.boarding-pass .stub-body{
+  padding: 0.85rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.meta-row{
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--paper-dim);
+}
+.meta-row .label{ text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.65rem; color: var(--line); }
+.meta-row .value{ color: var(--paper); }
+
+.price-tag{
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--coral);
+  font-size: 1.05rem;
+  margin-top: 0.2rem;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn:hover, .btn:focus-visible{
+  background: var(--gold);
+  color: var(--ink);
+  outline: none;
+}
+.btn::after{ content: "→"; }
+
+/* ---------------- Why travel with us ---------------- */
+
+.perks{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.perks li{
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  font-size: 0.92rem;
+  color: var(--paper-dim);
+}
+
+/* ---------------- Package tables (details.html) ---------------- */
+
+.fare-table{
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+.fare-table th, .fare-table td{
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.fare-table thead th{
+  background: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--line);
+}
+.fare-table tbody tr:last-child td{ border-bottom: none; }
+.fare-table tbody tr:hover{ background: rgba(227,169,75,0.04); }
+.fare-table td.price{ color: var(--coral); font-family: var(--mono); white-space: nowrap; }
+.fare-table td.category{ color: var(--gold); font-weight: 600; font-family: var(--body); }
+
+/* ---------------- Booking form (index.html) ---------------- */
+
+.ticket-form{
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem;
+  position: relative;
+}
+.ticket-form::before{
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 30%;
+  border-left: 1px dashed var(--line);
+  display: none; /* enable on wide layouts if desired */
+}
+
+.field{
+  margin-bottom: 1.4rem;
+}
+.field label{
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.45rem;
+}
+.field .hint{
+  display: block;
+  font-family: var(--body);
+  font-size: 0.78rem;
+  color: var(--paper-dim);
+  text-transform: none;
+  letter-spacing: normal;
+  margin-top: 0.3rem;
+}
+
+.ticket-form input[type="text"],
+.ticket-form input[type="email"],
+.ticket-form input[type="number"],
+.ticket-form input[type="date"],
+.ticket-form select{
+  width: 100%;
+  max-width: 420px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius);
+}
+.ticket-form input::placeholder{ color: var(--paper-dim); opacity: 0.7; }
+.ticket-form input:focus, .ticket-form select:focus{
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+  border-color: var(--gold);
+}
+
+.choice-group{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+}
+.choice-group label{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--body);
+  font-size: 0.92rem;
+  color: var(--paper);
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0;
+  cursor: pointer;
+}
+.choice-group input[type="radio"],
+.choice-group input[type="checkbox"]{
+  accent-color: var(--gold);
+  width: 16px; height: 16px;
+}
+
+.submit-row{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line);
+}
+
+button[type="submit"]{
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+button[type="submit"]:hover{ filter: brightness(1.08); }
+button[type="submit"]:focus-visible{ outline: 2px solid var(--paper); outline-offset: 2px; }
+
+/* ---------------- Footer links ---------------- */
+
+.footer-links{
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-links a{ text-decoration: none; }
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 600px){
+  .ticket-strip .inner{ flex-direction: column; align-items: flex-start; }
+  h2.section-title{ font-size: 1.4rem; }
+  .fare-table{ font-size: 0.82rem; }
+  .fare-table th, .fare-table td{ padding: 0.6rem 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .boarding-pass{ transition: none; }
+}
